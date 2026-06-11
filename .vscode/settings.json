@@ -1,0 +1,30 @@
+{
+    "editor.unicodeHighlight.ambiguousCharacters": true,
+    "editor.unicodeHighlight.nonBasicASCII": true,
+    "editor.formatOnSaveMode": "file",
+    "editor.formatOnSave": true,
+    
+    "[python]": {
+      "editor.tabSize": 4,
+      "editor.insertSpaces": true,
+      "editor.tabCompletion": "on",
+      "editor.autoIndent": "advanced",
+      "editor.trimAutoWhitespace": true,
+      "files.trimTrailingWhitespace": true,
+      "editor.formatOnSave": true,
+      "editor.codeActionsOnSave": {
+        "source.fixAll": "explicit",
+        "source.organizeImports": "explicit"
+      },
+      "editor.defaultFormatter": "charliermarsh.ruff"
+    },
+    "python.testing.unittestEnabled": false,
+    "python.testing.pytestEnabled": true,
+    "cursorpyright.analysis.autoImportCompletions": true,
+    "files.exclude": {
+      "**/.git": false,
+      "**/.venv": false,
+
+    },
+    "python.REPL.enableREPLSmartSend": false
+  }

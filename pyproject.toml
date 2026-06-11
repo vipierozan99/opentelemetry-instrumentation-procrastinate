@@ -1,0 +1,69 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "opentelemetry-instrumentation-procrastinate"
+version = "0.0.1b0"
+description = "OpenTelemetry instrumentation for Procrastinate"
+readme = "README.md"
+requires-python = ">=3.12"
+authors = [{ name = "Victor Pierozan", email = "victorpierozan@gmail.com" }]
+
+dependencies = [
+    "opentelemetry-api ~= 1.26",
+    "opentelemetry-sdk ~= 1.26",
+    "opentelemetry-instrumentation >= 0.47b0",
+]
+
+
+[project.optional-dependencies]
+instruments = ["procrastinate ~= 3.0"]
+
+[dependency-groups]
+dev = [
+    "procrastinate ~= 3.0", # for type checking
+
+    "basedpyright>=1.38.2",
+    "pytest>=9.0.3",
+    "pytest-asyncio>=1.3.0",
+    "pytest-xdist>=3.0.0",
+    "ruff>=0.15.2",
+    "watchfiles>=1.1.1",
+]
+
+
+[project.entry-points.opentelemetry_instrumentor]
+procrastinate = "opentelemetry.instrumentation.procrastinate:ProcrastinateAppInstrumentor"
+
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/opentelemetry"]
+
+# Testing
+[tool.pytest.ini_options]
+addopts = "--tb=short --show-capture stdout --dist=loadscope"
+asyncio_mode = "auto"
+asyncio_default_fixture_loop_scope = "session"
+asyncio_default_test_loop_scope = "session"
+
+
+# Linting
+[tool.ruff]
+line-length = 100
+preview = true
+
+[tool.ruff.lint]
+extend-select = ["E303", "TID"]
+ignore = ["E711", "PLC0414"]
+task-tags = ["TODO", "FIXME", "XXX", "NOTE"]
+
+
+[tool.ruff.lint.pycodestyle]
+ignore-overlong-task-comments = true
+
+# Type checking
+[tool.pyright]
+typeCheckingMode = "standard"
+reportIncompatibleVariableOverride = false
+reportIncompatibleMethodOverride = false
